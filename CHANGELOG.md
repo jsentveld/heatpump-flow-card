@@ -37,6 +37,10 @@ changes shipped with the next tagged release.
   `radiators` count per circuit. For plants where only a wood stove charges
   the tank and the heat pump feeds the house supply directly. Built in its own
   `buildHybridScene`, so the upstream layouts are untouched.
+- **`pump_group.power`.** An optional readout of the heat the pump group
+  delivers (e.g. a flow x ΔT sensor in kW), bottom right of the panel,
+  opposite the pump. Its label defaults to "Power" and follows
+  `power.name`.
 - **`buffer.lower_middle`.** An optional fourth tank layer between `middle`
   and `bottom`, for tanks with four sensors. With four layers configured the
   pills spread over the tank; with none configured the tank still shows the

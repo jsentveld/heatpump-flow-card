@@ -203,6 +203,7 @@ pump_group:                  # tank -> house supply
   return_temp: sensor.house_return
   target_temp: sensor.mixed_flow_target
   outside_temp: sensor.outdoor                # beside the pump
+  power: sensor.heat_output                   # heat delivered, opposite the pump
 heatpump: { ... }            # straight onto the house supply, never the tank
 solar_hx:                    # optional
   name: Solar heat exchanger
@@ -220,6 +221,7 @@ circuits:
 | `pump_group` | `pump`, `state_entity` | Whether it runs - and so whether the tank feeds the house |
 | | `flow_temp`, `return_temp`, `target_temp` | Mixed flow, house return, setpoint |
 | | `outside_temp` | Outdoor temperature the mixing follows, beside the pump |
+| | `power` | Heat delivered to the house (kW or W sensor), bottom right; `name` overrides the "Power" label |
 | | `valve` | Mixing valve position (optional) |
 | `solar_hx` | `valve`, `state_entity` | Whether the 3-way valve sends heat to the exchanger. Without either it is drawn as manual and idle |
 | | `pump` | Solar pump, also lights the collector |

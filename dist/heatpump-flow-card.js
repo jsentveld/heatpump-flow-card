@@ -2634,7 +2634,7 @@ const SECTION_FIELDS = {
   pv: ["power", "battery", "grid", "battery_power", "grid_power", "wallbox", "house"],
   solar: ["collector_temp", "pump", "yield", "return_temp", "flow_temp"],
   wood_stove: ["state_entity", "status", "flow_temp", "return_temp"],
-  pump_group: ["state_entity", "pump", "valve", "flow_temp", "return_temp", "target_temp", "outside_temp"],
+  pump_group: ["state_entity", "pump", "valve", "flow_temp", "return_temp", "target_temp", "outside_temp", "power"],
   solar_hx: ["state_entity", "valve", "pump", "collector_temp", "tank_temp", "flow_temp", "return_temp"],
   buffer: ["top", "middle", "lower_middle", "bottom", "charge", "heater", "heater_power", "heater_temp", "heater_mode"],
   dhw: [
@@ -3336,6 +3336,13 @@ function drawPumpGroup(scene, box, cfg) {
   if (cfg.outside_temp) {
     drawReadout(scene, group, box.x + (cfg.valve ? 110 : 66), baseY - 12, cfg.outside_temp.name || texts.outside, cfg.outside_temp, {
       colorize: true,
+    });
+  }
+
+  // Heat delivered to the house (e.g. flow x ΔT), right-aligned opposite the pump.
+  if (cfg.power) {
+    drawReadout(scene, group, box.x + box.w - 14, baseY - 12, cfg.power.name || texts.power, cfg.power, {
+      anchor: "end",
     });
   }
 

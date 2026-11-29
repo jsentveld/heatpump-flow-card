@@ -796,6 +796,27 @@ test("hybrid: wood stove feeds the tank, the heat pump feeds the house directly"
   assert.equal(after.circuitOn, true);
 });
 
+test("hybrid: the pump group shows its heat output opposite the pump", async () => {
+  await page.goto(`${previewUrl}?layout=hybrid`);
+  const result = await page.evaluate(() => {
+    const group = document.getElementById("card-hybrid").shadowRoot.querySelector(".hpfc-pumpgroup");
+    const readouts = [...group.querySelectorAll(".hpfc-readout")];
+    const power = readouts.find((r) => r.querySelector(".hpfc-label").textContent === "Power");
+    const outside = readouts.find((r) => r.querySelector(".hpfc-label").textContent === "Outside");
+    const panel = group.querySelector("rect").getBBox();
+    const p = power.getBBox();
+    const o = outside.getBBox();
+    return {
+      value: power.querySelector(".hpfc-value").textContent,
+      inside: p.x + p.width <= panel.x + panel.width,
+      clear: o.x + o.width < p.x,
+    };
+  });
+  assert.match(result.value, /8[.,]8\s*kW/);
+  assert.equal(result.inside, true);
+  assert.equal(result.clear, true);
+});
+
 test("a buffer tank can show a fourth, lower-middle layer", async () => {
   await page.goto(`${previewUrl}?layout=wood-stove`);
   const pills = await page.evaluate(() => {

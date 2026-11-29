@@ -149,6 +149,7 @@ for (const [id, state, unit, name] of [
   ["sensor.mixed_flow_temperature", "41.2", "°C", "Mixed flow"],
   ["sensor.house_return_temperature", "33.8", "°C", "House return"],
   ["sensor.mixed_flow_target", "40.0", "°C", "Mixed flow target"],
+  ["sensor.pump_group_heat_output", "8.84", "kW", "Pump group heat output"],
   ["sensor.hp_power_standby", "6", "W", "Heat pump power"],
   ["sensor.solar_collector_temperature", "24.5", "°C", "Collector"],
   ["sensor.solar_tank_temperature", "38.0", "°C", "Solar tank"],

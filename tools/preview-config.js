@@ -67,6 +67,7 @@ window.previewConfigs = {
       return_temp: "sensor.house_return_temperature",
       target_temp: "sensor.mixed_flow_target",
       outside_temp: "sensor.outside_temperature",
+      power: "sensor.pump_group_heat_output",
     },
     solar_hx: {
       name: "Solar heat exchanger",
